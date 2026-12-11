@@ -1,0 +1,56 @@
+run_id: endovis_ministral_structured
+
+datasets:
+  endovis18_video:
+    root: data/endovis18
+    sequences: [1, 5, 16]     # test split used by prior work
+    sequence_length: 8
+    stride: 4
+    qa_subdir: vqa/Sentence
+
+
+models:
+  ministral3_8b:
+    attn: auto
+    #dtype: bfloat16
+    device: auto
+    model_id: mistralai/Ministral-3-8B-Instruct-2512
+    
+n_per_dataset: 800
+subsample_tag: v1     # bump to draw a different subsample
+
+prompts: [structured]
+conditions:
+  # blindness
+  - baseline
+  - no_image
+  - black
+  - pixel_shuffle
+  # graded degradation
+  - blur_2
+  - blur_4
+  - grayscale
+  # temporal (skipped automatically on single-image datasets)
+  - single_frame
+  - temporal_shuffle
+  - temporal_reverse
+  - subsample_2
+  - subsample_4
+  - random_image
+  - medical_image
+
+image_pools:
+  random_image: data/perturbations/coco
+  medical_image: data/perturbations/slake
+
+
+mode: video           # how video frames are presented: video | image
+max_new_tokens: 64
+
+# teacher-forced rescoring of the baseline answer under each null.
+# raw logprobs are stored; PMI is the subtraction, done at analysis time.
+pmi_nulls: [baseline, no_image, black, pixel_shuffle, temporal_shuffle, temporal_reverse, single_frame, random_image, medical_image]
+
+# 0 = greedy only. Set to 10 for semantic entropy (~3x cost: prefill is shared).
+n_generations: 10
+temperature: 1.0

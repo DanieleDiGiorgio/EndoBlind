@@ -1,0 +1,22 @@
+# NOTE: install torch/torchvision from the DEFAULT PyPI index to get CUDA wheels.
+#   pip install --force-reinstall torch torchvision
+# (an explicit --index-url .../whl/cpu gives CPU-only builds that cannot see the GPU)
+torch                # TODO: pin the version of the runs (the run manifests on the cluster)
+torchvision          # required by Qwen3VLVideoProcessor
+transformers==5.16.1
+accelerate
+numpy
+pillow==12.3.0
+pyyaml
+# flash-attn is optional and installed separately: with attn: auto, the adapters use it
+# when it is installed, and sdpa otherwise.
+tqdm
+matplotlib           # analysis/
+sacrebleu            # scripts/score/text_metrics.py: BLEU-1
+rouge-score          # scripts/score/text_metrics.py: ROUGE-L
+nltk                 # scripts/score/text_metrics.py: METEOR (downloads WordNet on first use)
+sentencepiece        # scripts/score/uncertainty.py: the DeBERTa NLI tokenizer
+protobuf             # scripts/score/uncertainty.py: the DeBERTa NLI tokenizer
+google-genai         # scripts/score/judge_gemini.py: the judge
+huggingface_hub      # the hf command (the data) and scripts/optional/
+pyarrow              # scripts/optional/

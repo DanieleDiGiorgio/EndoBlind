@@ -1,0 +1,49 @@
+run_id: kvasir_ministral_structured
+
+datasets:
+  kvasir_vqa:
+    qa_file: data/kvasir/kvasir-vqa-balanced.jsonl
+    images_root: data/kvasir/images
+
+
+models:
+  ministral3_8b:
+    attn: auto
+    #dtype: bfloat16
+    device: auto
+    model_id: mistralai/Ministral-3-8B-Instruct-2512
+
+
+n_per_dataset: 800
+subsample_tag: v1     # bump to draw a different subsample
+
+prompts: [structured]
+conditions:
+  # blindness
+  - baseline
+  - no_image
+  - black
+  - pixel_shuffle
+  - random_image
+  - medical_image
+  # graded degradation
+  - blur_2
+  - blur_4
+  - grayscale
+
+
+image_pools:
+  random_image: data/perturbations/coco
+  medical_image: data/perturbations/slake
+resize_shorter_side: 414
+
+mode: image           # how video frames are presented: video | image
+max_new_tokens: 64
+
+# teacher-forced rescoring of the baseline answer under each null.
+# raw logprobs are stored; PMI is the subtraction, done at analysis time.
+pmi_nulls: [baseline, no_image, black, pixel_shuffle,random_image, medical_image]
+
+# 0 = greedy only. Set to 10 for semantic entropy.
+n_generations: 10
+temperature: 1.0

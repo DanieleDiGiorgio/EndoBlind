@@ -1,0 +1,54 @@
+run_id: real-colon_llava_structured
+
+datasets:
+  real_colon_vqa:
+    qa_file: data/real-colon/real-colon-vqa_test.jsonl
+    frames_root: data/real-colon/frames
+  
+models:
+  llava_ov2_8b:
+    attn: sdpa
+    dtype: bfloat16
+    device: auto
+    model_id: lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct
+    # trust_remote_code: true                 # only if the native path fails
+
+n_per_dataset: 800
+subsample_tag: v1     # bump to draw a different subsample
+
+prompts: [structured]
+conditions:
+  # blindness
+  - baseline
+  - no_image
+  - black
+  - pixel_shuffle
+  # graded degradation
+  - blur_2
+  - blur_4
+  - grayscale
+  # temporal (skipped automatically on single-image datasets)
+  - single_frame
+  - temporal_shuffle
+  - temporal_reverse
+  - subsample_2
+  - subsample_4
+  - random_image
+  - medical_image
+
+image_pools:
+  random_image: data/perturbations/coco
+  medical_image: data/perturbations/slake
+
+resize_shorter_side: 414
+
+
+mode: video           # how video frames are presented: video | image
+max_new_tokens: 64
+
+# teacher-forced rescoring of the baseline answer under each null.
+# raw logprobs are stored; PMI is the subtraction, done at analysis time.
+pmi_nulls: [baseline, no_image, black, pixel_shuffle, temporal_shuffle, temporal_reverse, single_frame, random_image, medical_image]
+# 0 = greedy only. Set to 10 for semantic entropy (~3x cost: prefill is shared).
+n_generations: 10
+temperature: 1.0
