@@ -1,22 +1,12 @@
-<!--
-Draft of the README of the public repository, written on 2026-11-17 and updated on 2026-11-30 (see docs/code-release-plan.md).
-Before publishing, fill every TODO:
-- the commit of the Hugging Face dataset (step 5 of the plan), the DOIs of the Hugging Face dataset and of the Zenodo record, and the citation once the paper is accepted;
-- the GPU, memory and running times, and the cost of the judge ("Reproduce everything");
-- the Python version of the GPU runs (the paper says 3.11; the analysis ran with 3.12.3);
-- the code licence (MIT suggested);
-- the reference of the REAL-Colon-VQA test split (ask Luca: it is TemporalDoRA's split; the Citation section names SurgViVQA, as the paper does);
-- check that the journal's licence lets the repository show Figs. 1 and 2 of the paper (`assets/`).
-No tests and no checksums, by decision of 2026-11-17.
--->
-
 # EndoBlind
 
 Code for:
 
 > Daniele Di Giorgio\*, Luca Carlini\*, Chiara Lena, Elena De Momi, Danail Stoyanov, Sophia Bano and Mobarak I. Hoque.
-> *Blind spots: what accuracy, text metrics and uncertainty miss in endoscopic visual question answering.*
-> Under review at the International Journal of Computer Assisted Radiology and Surgery. \*Equal contribution.
+> *EndoBlind: counterfactual evaluation of visual reliance, text metrics and uncertainty in endoscopic Visual Question Answering*
+> Under review at the International Journal of Computer Assisted Radiology and Surgery.
+>
+> \*Equal contribution.
 
 Vision–language models (VLMs) can answer questions about endoscopy from the question alone, without using the image of the patient.
 We evaluated five open-weight VLMs zero-shot on 800 questions from each of REAL-Colon-VQA and EndoVis18-VQA (video clips) and from a balanced rebuild of Kvasir-VQA (images).
